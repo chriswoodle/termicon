@@ -141,7 +141,7 @@ describe('toCanvas', () => {
 
   it('does not import SVG, PNG, ANSI, or ASCII modules', async () => {
     const { readFileSync } = await import('node:fs')
-    const src = readFileSync(new URL('../../src/canvas.ts', import.meta.url).pathname, 'utf8')
+    const src = readFileSync(new URL('../../src/canvas.ts', import.meta.url), 'utf8')
     expect(src).not.toMatch(/from ['"].*svg/i)
     expect(src).not.toMatch(/from ['"].*png/i)
     expect(src).not.toMatch(/from ['"].*ansi/i)

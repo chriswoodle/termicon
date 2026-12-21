@@ -130,7 +130,7 @@ describe('toAscii', () => {
 
   it('does not import SVG, Canvas, PNG, or ANSI modules', async () => {
     const { readFileSync } = await import('node:fs')
-    const src = readFileSync(new URL('../../src/ascii.ts', import.meta.url).pathname, 'utf8')
+    const src = readFileSync(new URL('../../src/ascii.ts', import.meta.url), 'utf8')
     expect(src).not.toMatch(/from ['"].*svg/i)
     expect(src).not.toMatch(/from ['"].*canvas/i)
     expect(src).not.toMatch(/from ['"].*png/i)
